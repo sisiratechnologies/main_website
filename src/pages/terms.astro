@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+<BaseLayout title="Terms of Use" description="Terms of use for the Sisra Technologies website.">
+  <section class="page-hero">
+    <div class="container container-narrow">
+      <p class="eyebrow">Legal</p>
+      <h1 class="display display-lg">Terms of Use</h1>
+      <p class="lead" style="margin-top:1.25rem;">The basic terms for using this website.</p>
+      <p class="meta">Last updated: 17 December 2026 · Draft — requires owner/legal review before final publication.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container container-narrow prose-page">
+      <div class="notice">
+        <p><strong>Review note:</strong> This is a plain-language draft prepared for the website rebuild. It must be reviewed and approved by Sisra Technologies before being treated as the company's final terms.</p>
+      </div>
+
+      <h2>About this site</h2>
+      <p>This website is operated by {site.legalName}. By using it, you agree to use it lawfully and respectfully.</p>
+
+      <h2>Information on this site</h2>
+      <p>We aim to keep the information on this site accurate and up to date, but it is provided for general information only. Service descriptions, product concepts, and availability may change. Nothing on this site constitutes a binding offer, professional advice, or a guarantee of outcomes.</p>
+
+      <h2>Product concepts</h2>
+      <p>Pages marked as “concept”, “product demonstration”, or “prototype” describe illustrative ideas. They are not live products, not customer deployments, and not commitments to deliver specific features.</p>
+
+      <h2>Intellectual property</h2>
+      <p>The content, design, and materials on this website belong to Sisra Technologies or are used with permission, unless stated otherwise. You may not copy or reuse them without written permission.</p>
+
+      <h2>No misuse</h2>
+      <p>You agree not to misuse this site, attempt to disrupt it, or use it to send unlawful or harmful material.</p>
+
+      <h2>Third-party links</h2>
+      <p>Links to other websites are provided for convenience. We are not responsible for their content or availability.</p>
+
+      <h2>Liability</h2>
+      <p>To the extent permitted by law, Sisra Technologies is not liable for indirect or consequential loss arising from your use of this website.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about these terms? Contact <a href={`mailto:${site.email}`}>{site.email}</a> (placeholder — confirm the official contact address before launch).</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: clamp(3.5rem, 6vw, 5rem) 0 2rem; }
+  .meta { margin-top: 1.25rem; font-size: 0.82rem; color: var(--ink-soft); }
+  .prose-page h2 { font-family: var(--serif); font-size: 1.7rem; font-weight: 400; color: var(--ink); margin: 2rem 0 0.75rem; line-height: 1.2; }
+  .prose-page p { color: var(--ink-muted); line-height: 1.85; margin: 0 0 1rem; }
+  .prose-page a { color: var(--accent); text-underline-offset: 3px; }
+  .notice { padding: 1rem 1.25rem; background: #F1EFF6; border: 1px solid var(--line); margin-bottom: 1rem; }
+  .notice p { margin: 0; font-size: 0.9rem; }
+</style>

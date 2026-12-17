@@ -1,0 +1,233 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { conceptNote } from "../../data/site";
+
+const features = [
+  { name: "Maintenance tracking", desc: "See who has paid, who’s due, and what’s outstanding — without chasing spreadsheets." },
+  { name: "Expense records", desc: "Log society expenses with categories and notes so every rupee has a clear record." },
+  { name: "Resident view", desc: "Residents can check their own dues and payment history in one place." },
+  { name: "Digital receipts", desc: "Simple payment records that are easy to share and easy to find later." },
+  { name: "Monthly summaries", desc: "A clear view of income, expenses, and balance for committee meetings." },
+  { name: "Roles & access", desc: "Separate views for committee admins and residents, with the right level of access." },
+];
+---
+<BaseLayout
+  title="FlatHisab — Product Concept"
+  description="FlatHisab is a concept for apartment community finance tracking: maintenance dues, expenses, receipts, and clear summaries. A product demonstration by Sisra Technologies."
+>
+  <section class="page-hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow reveal"><a class="crumb" href="/products">Products</a> / FlatHisab</p>
+        <div class="reveal" style="display:flex; gap:0.75rem; align-items:center; margin-bottom:1.25rem; flex-wrap:wrap;">
+          <span class="tag">Concept</span>
+          <span class="meta-note">Product demonstration</span>
+        </div>
+        <h1 class="display display-xl reveal" style="max-width: 11ch;">FlatHisab</h1>
+        <p class="lead lead--wide reveal" style="margin-top: 1.5rem;">
+          A community finance concept for apartments — so maintenance, expenses, and
+          records stay clear for everyone.
+        </p>
+      </div>
+      <div class="hero-side reveal">
+        <p class="label" style="margin-bottom:0.75rem;">Designed for</p>
+        <p class="hero-audience">Apartment associations · Resident welfare groups · Property managers</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="concept-banner reveal">
+        <p><strong>Concept notice:</strong> {conceptNote} This page shows an illustrative interface, not a working customer product.</p>
+      </div>
+
+      <div class="split">
+        <div class="reveal">
+          <p class="label" style="margin-bottom:1rem;">The problem</p>
+          <h2 class="display display-md" style="margin-bottom:1.25rem;">Community money shouldn’t live in guesswork.</h2>
+          <p class="body-muted" style="line-height:1.85; max-width:32rem;">
+            In many apartment communities, maintenance records sit across spreadsheets, notebooks,
+            and WhatsApp messages. It’s hard to see who has paid, what was spent, and whether the
+            numbers add up — which creates confusion and avoidable friction.
+          </p>
+        </div>
+        <div class="reveal">
+          <p class="label" style="margin-bottom:1rem;">The idea</p>
+          <h2 class="display display-md" style="margin-bottom:1.25rem;">One place everyone can trust.</h2>
+          <p class="body-muted" style="line-height:1.85; max-width:32rem;">
+            FlatHisab is a simple record-keeping concept. Committees track dues and expenses in a
+            shared system, and residents can see their own status clearly. No complicated accounting —
+            just honest, visible records.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOCKUP -->
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">The concept, visualised</p>
+          <h2 class="display display-lg reveal">Clarity at a glance.</h2>
+        </div>
+        <p class="lead reveal">An illustrative dashboard mockup for a resident association. Sample data only.</p>
+      </div>
+
+      <div class="mockup reveal" aria-label="Illustrative mockup of the FlatHisab concept showing a community finance dashboard">
+        <div class="mock-frame">
+          <div class="mock-bar">
+            <div class="mock-dots"><span></span><span></span><span></span></div>
+            <p class="mock-bar-title">FlatHisab — Community overview</p>
+            <span class="mock-pill">Admin view</span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-top">
+              <div>
+                <p class="mock-name">Sri Residency Association</p>
+                <p class="mock-sub">August 2026 · Sample data</p>
+              </div>
+              <div class="mock-period">This month</div>
+            </div>
+
+            <div class="mock-stats">
+              <div class="mstat">
+                <p class="mstat-label">Collected</p>
+                <p class="mstat-value">₹84,000</p>
+                <p class="mstat-note">of ₹96,000 expected</p>
+              </div>
+              <div class="mstat">
+                <p class="mstat-label">Expenses</p>
+                <p class="mstat-value">₹52,400</p>
+                <p class="mstat-note">6 entries this month</p>
+              </div>
+              <div class="mstat">
+                <p class="mstat-label">Outstanding</p>
+                <p class="mstat-value mstat-value--warn">₹12,000</p>
+                <p class="mstat-note">3 flats pending</p>
+              </div>
+              <div class="mstat">
+                <p class="mstat-label">Balance</p>
+                <p class="mstat-value">₹1,46,600</p>
+                <p class="mstat-note">As of 17 Aug</p>
+              </div>
+            </div>
+
+            <div class="mock-panels">
+              <div class="mock-panel">
+                <p class="panel-title">Recent payments</p>
+                <div class="panel-table">
+                  <div class="p-row p-row--head"><span>Flat</span><span>Amount</span><span>Status</span></div>
+                  <div class="p-row"><span>A-101</span><span>₹3,000</span><span class="st st--ok">Paid</span></div>
+                  <div class="p-row"><span>A-204</span><span>₹3,000</span><span class="st st--ok">Paid</span></div>
+                  <div class="p-row"><span>B-102</span><span>₹3,000</span><span class="st st--due">Due</span></div>
+                  <div class="p-row"><span>B-301</span><span>₹3,000</span><span class="st st--ok">Paid</span></div>
+                </div>
+              </div>
+              <div class="mock-panel">
+                <p class="panel-title">Recent expenses</p>
+                <div class="panel-table">
+                  <div class="p-row p-row--head p-row--exp"><span>Item</span><span>Amount</span></div>
+                  <div class="p-row p-row--exp"><span>Security staff</span><span>₹18,000</span></div>
+                  <div class="p-row p-row--exp"><span>Water tanker</span><span>₹6,500</span></div>
+                  <div class="p-row p-row--exp"><span>Lift maintenance</span><span>₹4,200</span></div>
+                  <div class="p-row p-row--exp"><span>Common-area cleaning</span><span>₹8,000</span></div>
+                </div>
+              </div>
+            </div>
+            <p class="mock-foot">Illustrative interface with sample data. Not a live product, not connected to real payments.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">What it would include</p>
+          <h2 class="display display-lg reveal">Built for clarity.</h2>
+        </div>
+        <p class="lead reveal">The essentials an association actually needs — without turning a simple task into complicated software.</p>
+      </div>
+      <div class="features-grid">
+        {features.map((f) => (
+          <div class="feature reveal">
+            <h3 class="feature-name">{f.name}</h3>
+            <p class="feature-desc">{f.desc}</p>
+          </div>
+        ))}
+      </div>
+      <p class="safety-note reveal">
+        <strong>Note:</strong> this concept illustrates record-keeping and visibility. A real version would only include payments, banking, or accounting integrations if they were properly implemented and agreed on.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container cta-row reveal">
+      <div>
+        <p class="eyebrow">Interested in something like this?</p>
+        <h2 class="display display-md" style="margin-bottom:0.75rem;">We can build a version for your community.</h2>
+        <p class="lead">Tell us how your association manages things today — we’ll help you shape a simpler system.</p>
+      </div>
+      <div><a class="btn btn-primary btn-arrow" href="/contact">Discuss a similar product</a></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: clamp(3.5rem, 6vw, 6rem) 0 clamp(3rem, 5vw, 4rem); border-bottom: 1px solid var(--line); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,0.7fr); gap: 2rem; align-items: end; }
+  .crumb { color: var(--ink-muted); text-decoration: none; }
+  .crumb:hover { color: var(--ink); }
+  .meta-note { font-size: 0.84rem; color: var(--ink-soft); }
+  .hero-audience { font-size: 1rem; color: var(--ink-muted); line-height: 1.8; }
+  .concept-banner { padding: 1rem 1.25rem; background: #F1EFF6; border: 1px solid var(--line); margin-bottom: 2.5rem; max-width: 56rem; }
+  .concept-banner p { margin: 0; font-size: 0.9rem; color: var(--ink-muted); line-height: 1.75; }
+  .concept-banner strong { color: var(--ink); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; }
+  /* mockup */
+  .mock-frame { background: #fff; border: 1px solid #d6d8d3; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 28px rgba(28,31,29,0.04); }
+  .mock-bar { display:flex; align-items:center; gap: 10px; padding: 0.85rem 1.25rem; border-bottom: 1px solid #e6e6e1; background: #fbfaf7; flex-wrap: wrap; }
+  .mock-dots { display:flex; gap:6px; }
+  .mock-dots span { width:7px; height:7px; border-radius:50%; background:#D5D1DD; }
+  .mock-bar-title { font-size: 0.76rem; color: var(--ink-soft); margin-left: 0.5rem; }
+  .mock-pill { margin-left: auto; font-size: 0.68rem; font-weight: 600; color: #4f5f58; background: #f0f1ee; padding: 0.3rem 0.65rem; border-radius: 20px; }
+  .mock-body { padding: 1.75rem; }
+  .mock-top { display:flex; justify-content:space-between; gap:1rem; align-items:flex-start; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .mock-name { font-size: 1.2rem; font-weight: 600; color: var(--ink); margin-bottom: 0.2rem; }
+  .mock-sub { font-size: 0.8rem; color: var(--ink-soft); }
+  .mock-period { font-size: 0.78rem; color: var(--ink-muted); padding: 0.55rem 0.9rem; border: 1px solid #dddeda; background: #fff; }
+  .mock-stats { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .mstat { padding: 1.1rem; background: #f8f8f5; border: 1px solid #ececea; }
+  .mstat-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 0.6rem; }
+  .mstat-value { font-family: var(--serif); font-size: 1.7rem; color: var(--ink); line-height: 1.1; margin-bottom: 0.35rem; }
+  .mstat-value--warn { color: #8a5a3a; }
+  .mstat-note { font-size: 0.74rem; color: var(--ink-soft); line-height: 1.5; }
+  .mock-panels { display:grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .mock-panel { border: 1px solid #ececea; padding: 1.1rem; background: #fdfdfb; }
+  .panel-title { font-size: 0.84rem; font-weight: 600; color: var(--ink); margin-bottom: 0.8rem; }
+  .p-row { display:grid; grid-template-columns: minmax(0,1fr) 80px 70px; gap: 0.75rem; padding: 0.7rem 0; border-bottom: 1px solid #ececea; font-size: 0.8rem; color: var(--ink-muted); align-items: center; }
+  .p-row:last-child { border-bottom: none; }
+  .p-row--head { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+  .p-row--exp { grid-template-columns: minmax(0,1fr) 80px; }
+  .st { font-size: 0.7rem; font-weight: 500; }
+  .st--ok { color: #5C4F7A; }
+  .st--due { color: #a65a42; }
+  .mock-foot { margin-top: 1.25rem; font-size: 0.72rem; color: #9aa09b; }
+  /* features */
+  .features-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0 2.5rem; }
+  .feature { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+  .feature-name { font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 0.45rem; }
+  .feature-desc { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.75; }
+  .safety-note { margin-top: 2rem; font-size: 0.84rem; color: var(--ink-soft); line-height: 1.75; max-width: 52rem; padding: 1rem 0 0; border-top: 1px dashed #d8dad5; }
+  .safety-note strong { color: var(--ink-muted); font-weight: 600; }
+  .cta-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
+  @media (max-width: 1000px) { .mock-stats { grid-template-columns: repeat(2, minmax(0,1fr)); } .mock-panels { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .hero-grid, .split { grid-template-columns: 1fr; gap: 1.5rem; } .features-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .features-grid { grid-template-columns: 1fr; } .mock-stats { grid-template-columns: 1fr 1fr; } .p-row { font-size: 0.74rem; } }
+</style>

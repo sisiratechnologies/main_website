@@ -1,0 +1,197 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { services, site } from "../../data/site";
+---
+<BaseLayout
+  title="Services"
+  description="Practical software, product engineering, and talent solutions from Sisra Technologies in Hyderabad."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow reveal">Services</p>
+      <h1 class="display display-xl reveal" style="max-width: 13ch;">Work we can do together.</h1>
+      <p class="lead lead--wide reveal" style="margin-top: 1.75rem;">
+        We take on a focused set of work — building digital products and helping businesses
+        find the right people. Below is an honest view of what we offer and what each engagement looks like.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="services-detail">
+        {services.map((s, i) => (
+          <article class="service-block reveal" id={s.slug}>
+            <div class="service-block-head">
+              <span class="service-block-index">0{i + 1}</span>
+              <div>
+                <p class="label" style="margin-bottom: 0.6rem;">
+                  {s.status === "confirmed-website" ? "Core service" : "Service area"}
+                </p>
+                <h2 class="display display-md">{s.name}</h2>
+              </div>
+            </div>
+            <div class="service-block-body">
+              <p class="service-block-desc">{s.description}</p>
+              <div class="service-block-cols">
+                <div>
+                  <p class="label" style="margin-bottom: 0.85rem;">What you get</p>
+                  <ul class="check-list">
+                    {s.outcomes.map((o) => <li>{o}</li>)}
+                  </ul>
+                </div>
+                <div>
+                  <p class="label" style="margin-bottom: 0.85rem;">A good fit for</p>
+                  <ul class="check-list">
+                    {s.forWho.map((o) => <li>{o}</li>)}
+                  </ul>
+                </div>
+              </div>
+              <p class="service-status-note">
+                <span class="note-marker" aria-hidden="true">*</span> {s.statusNote}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container approach">
+      <div class="reveal">
+        <p class="eyebrow">How an engagement works</p>
+        <h2 class="display display-lg" style="max-width: 14ch;">Clear from the start.</h2>
+      </div>
+      <div class="approach-steps reveal">
+        <div class="a-step">
+          <p class="a-num">01</p>
+          <h3 class="a-title">A real conversation</h3>
+          <p class="a-text">You tell us what you need. We ask questions and give you an honest view — including if we’re not the right fit.</p>
+        </div>
+        <div class="a-step">
+          <p class="a-num">02</p>
+          <h3 class="a-title">A sensible scope</h3>
+          <p class="a-text">We define what we’ll build or do, what it will take, and what “done” means. No vague promises.</p>
+        </div>
+        <div class="a-step">
+          <p class="a-num">03</p>
+          <h3 class="a-title">Steady delivery</h3>
+          <p class="a-text">We work in small, visible steps so you can see progress and give feedback early.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container cta-row reveal">
+      <div>
+        <h2 class="display display-md" style="margin-bottom: 0.75rem;">Not sure which service fits?</h2>
+        <p class="lead">Describe what you’re trying to solve. We’ll help you figure out the right next step.</p>
+      </div>
+      <div>
+        <a class="btn btn-primary btn-arrow" href="/contact">Talk to us</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding: clamp(3.5rem, 6vw, 6rem) 0 clamp(3rem, 5vw, 4.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .services-detail { display: flex; flex-direction: column; }
+  .service-block {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 2rem 4rem;
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .service-block:first-child { padding-top: 0; }
+  .service-block:last-child { border-bottom: none; padding-bottom: 0; }
+  .service-block-head { display: flex; gap: 1.5rem; align-items: flex-start; }
+  .service-block-index {
+    font-size: 0.82rem;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.5rem;
+    min-width: 1.5rem;
+  }
+  .service-block-desc {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: var(--ink-muted);
+    margin-bottom: 1.75rem;
+    max-width: 38rem;
+  }
+  .service-block-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .check-list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .check-list li {
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    line-height: 1.7;
+    padding-left: 1.1rem;
+    position: relative;
+  }
+  .check-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 0.4rem;
+    height: 1px;
+    background: var(--accent);
+  }
+  .service-status-note {
+    margin-top: 1.75rem;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    max-width: 40rem;
+    padding-top: 1rem;
+    border-top: 1px dashed #d8dad5;
+  }
+  .note-marker { color: var(--accent); }
+  .approach {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 3rem;
+    align-items: start;
+  }
+  .approach-steps { display: flex; flex-direction: column; }
+  .a-step {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 10rem) minmax(0, 1fr);
+    gap: 1rem 1.5rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .a-step:first-child { padding-top: 0; }
+  .a-num { font-size: 0.82rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .a-title { font-size: 1rem; font-weight: 600; color: var(--ink); }
+  .a-text { font-size: 0.92rem; color: var(--ink-muted); line-height: 1.75; }
+  .cta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 960px) {
+    .service-block { grid-template-columns: 1fr; gap: 1.5rem; }
+    .approach { grid-template-columns: 1fr; gap: 2rem; }
+  }
+  @media (max-width: 700px) {
+    .service-block-cols { grid-template-columns: 1fr; gap: 1.5rem; }
+    .a-step { grid-template-columns: 2.5rem 1fr; }
+    .a-text { grid-column: 1 / -1; }
+  }
+</style>

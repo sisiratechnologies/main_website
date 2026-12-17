@@ -1,0 +1,210 @@
+---
+import { site } from "../data/site";
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) => {
+  const h = href.replace(/\/$/, "") || "/";
+  if (h === "/") return pathname === "/";
+  return pathname === h || pathname.startsWith(h + "/");
+};
+---
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label={`${site.name} home`}>
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="11" cy="16" r="7.25" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="21" cy="16" r="7.25" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </span>
+      <span class="brand-name">Sisra</span>
+    </a>
+
+    <button class="menu-toggle" id="menu-toggle" aria-controls="site-nav" aria-expanded="false">
+      <span class="sr-only">Open menu</span>
+      <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="nav-list">
+        {site.nav.map((item) => (
+          <li>
+            <a class:list={["nav-link", { "is-active": isActive(item.href) }]} href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li class="nav-cta-wrap">
+          <a class="btn btn-primary nav-cta" href="/contact">Start a conversation</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('site-nav');
+  if (toggle && nav && header) {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      header.classList.toggle('menu-open', !open);
+      document.body.style.overflow = !open ? 'hidden' : '';
+    });
+    // close on nav link click (mobile)
+    nav.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', 'false');
+        header.classList.remove('menu-open');
+        document.body.style.overflow = '';
+      });
+    });
+    // close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        toggle.setAttribute('aria-expanded', 'false');
+        header.classList.remove('menu-open');
+        document.body.style.overflow = '';
+        toggle.focus();
+      }
+    });
+    // reset on resize to desktop
+    const mq = window.matchMedia('(min-width: 901px)');
+    mq.addEventListener('change', (e) => {
+      if (e.matches) {
+        toggle.setAttribute('aria-expanded', 'false');
+        header.classList.remove('menu-open');
+        document.body.style.overflow = '';
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: rgba(250, 250, 247, 0.92);
+    backdrop-filter: saturate(120%) blur(14px);
+    -webkit-backdrop-filter: saturate(120%) blur(14px);
+    border-bottom: 1px solid rgba(28, 31, 29, 0.08);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+    gap: 2rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    color: var(--ink);
+    position: relative;
+    z-index: 5;
+    flex-shrink: 0;
+  }
+  .brand-mark { color: var(--accent); display: flex; }
+  .brand-name {
+    font-family: var(--sans);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .menu-toggle {
+    display: none;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 5;
+    margin-right: -0.5rem;
+  }
+  .menu-icon {
+    width: 22px;
+    height: 14px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .menu-icon span {
+    display: block;
+    height: 1.5px;
+    background: var(--ink);
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    transform-origin: center;
+  }
+  .site-nav { display: flex; align-items: center; }
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-link {
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 0.4rem 0;
+    transition: color var(--transition);
+    position: relative;
+  }
+  .nav-link:hover { color: var(--ink); }
+  .nav-link.is-active {
+    color: var(--ink);
+  }
+  .nav-link.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -2px;
+    height: 1.5px;
+    background: var(--accent);
+  }
+  .nav-cta-wrap { margin-left: 0.75rem; }
+  .nav-cta { padding: 0.72rem 1.25rem; font-size: 0.88rem; }
+
+  @media (max-width: 900px) {
+    .menu-toggle { display: inline-flex; }
+    .site-nav {
+      position: absolute;
+      top: calc(100% + 1px);
+      left: 0;
+      right: 0;
+      background: rgba(250, 250, 247, 0.98);
+      border-bottom: 1px solid var(--line);
+      padding: 1.25rem var(--pad-x) 2rem;
+      display: none;
+    }
+    .site-header.menu-open .site-nav { display: block; }
+    .nav-list {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+    }
+    .nav-link {
+      display: block;
+      font-size: 1.05rem;
+      padding: 0.75rem 0;
+      color: var(--ink);
+    }
+    .nav-link.is-active::after { display: none; }
+    .nav-link.is-active { color: var(--accent); }
+    .nav-cta-wrap { margin-left: 0; margin-top: 1rem; width: 100%; }
+    .nav-cta { width: 100%; justify-content: center; }
+    /* hamburger to X */
+    .site-header.menu-open .menu-icon span:nth-child(1) {
+      transform: translateY(6.25px) rotate(45deg);
+    }
+    .site-header.menu-open .menu-icon span:nth-child(2) {
+      transform: translateY(-6.25px) rotate(-45deg);
+    }
+  }
+</style>

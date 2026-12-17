@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+<BaseLayout title="Privacy Policy" description="Privacy policy for the Sisra Technologies website." noIndex={false}>
+  <section class="page-hero">
+    <div class="container container-narrow">
+      <p class="eyebrow">Legal</p>
+      <h1 class="display display-lg">Privacy Policy</h1>
+      <p class="lead" style="margin-top:1.25rem;">How we handle information when you use this website.</p>
+      <p class="meta">Last updated: 17 December 2026 · Draft — requires owner/legal review before final publication.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container container-narrow prose-page">
+      <div class="notice">
+        <p><strong>Review note:</strong> This is a plain-language draft prepared for the website rebuild. It must be reviewed and approved by Sisra Technologies before being treated as the company's final privacy notice.</p>
+      </div>
+
+      <h2>Who we are</h2>
+      <p>This website is operated by {site.legalName} (“Sisra Technologies”, “we”, “us”). If you have a privacy question, contact us at <a href={`mailto:${site.email}`}>{site.email}</a> (placeholder — confirm the official contact address before launch).</p>
+
+      <h2>Information you provide</h2>
+      <p>When you contact us, you may choose to share information such as your name, email address, company name, and the contents of your message. If you apply for a role, you may also share career-related information such as your CV or a link to it.</p>
+
+      <h2>How we use it</h2>
+      <p>We use information you send us only to respond to your enquiry, discuss a potential project or role, and communicate with you about what you asked for. We do not sell your personal information.</p>
+
+      <h2>This website’s contact form</h2>
+      <p>The contact form on this website currently works by opening your own email application with a pre-filled message (a “mailto” link). That means your message is sent through your email provider, not stored by this website. If a server-side form handler is added later, this policy should be updated before it goes live.</p>
+
+      <h2>Cookies and analytics</h2>
+      <p>This site does not intentionally use advertising cookies. If analytics are added in the future, we will update this policy and, where required, provide appropriate notice and choices.</p>
+
+      <h2>Third-party links</h2>
+      <p>This site may link to external websites. We are not responsible for their content or privacy practices.</p>
+
+      <h2>Your choices</h2>
+      <p>You can ask us to access, correct, or delete personal information you have sent us by emailing <a href={`mailto:${site.email}`}>{site.email}</a>. We will respond in line with applicable law.</p>
+
+      <h2>Changes</h2>
+      <p>We may update this policy from time to time. The “Last updated” date at the top of this page shows the latest version.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: clamp(3.5rem, 6vw, 5rem) 0 2rem; }
+  .meta { margin-top: 1.25rem; font-size: 0.82rem; color: var(--ink-soft); }
+  .prose-page h2 { font-family: var(--serif); font-size: 1.7rem; font-weight: 400; color: var(--ink); margin: 2rem 0 0.75rem; line-height: 1.2; }
+  .prose-page p { color: var(--ink-muted); line-height: 1.85; margin: 0 0 1rem; }
+  .prose-page a { color: var(--accent); text-underline-offset: 3px; }
+  .notice { padding: 1rem 1.25rem; background: #F1EFF6; border: 1px solid var(--line); margin-bottom: 1rem; }
+  .notice p { margin: 0; font-size: 0.9rem; }
+</style>

@@ -1,0 +1,266 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { conceptNote } from "../../data/site";
+
+const features = [
+  { name: "QR menu", desc: "Guests scan a code at the table and browse the menu on their phone — no app download." },
+  { name: "Clear dish details", desc: "Photos, descriptions, ingredients, and dietary markers provided by the restaurant." },
+  { name: "Language support", desc: "Guests can view the menu in a language they’re comfortable with." },
+  { name: "Simple ordering", desc: "A straightforward flow from browsing to placing an order or request." },
+  { name: "Menu management", desc: "Staff update items, prices, and availability from a simple dashboard." },
+  { name: "Basic insights", desc: "A practical view of popular dishes and busy times to help plan the day." },
+];
+---
+<BaseLayout
+  title="MenuAI — Product Concept"
+  description="MenuAI is a concept for a digital restaurant menu: QR access, clear dish information, and simple ordering. A product demonstration by Sisra Technologies."
+>
+  <section class="page-hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow reveal"><a class="crumb" href="/products">Products</a> / MenuAI</p>
+        <div class="reveal" style="display:flex; gap:0.75rem; align-items:center; margin-bottom:1.25rem; flex-wrap:wrap;">
+          <span class="tag">Concept</span>
+          <span class="meta-note">Product demonstration</span>
+        </div>
+        <h1 class="display display-xl reveal" style="max-width: 11ch;">MenuAI</h1>
+        <p class="lead lead--wide reveal" style="margin-top: 1.5rem;">
+          A digital menu concept for restaurants and cafes — so guests can browse,
+          understand, and order with confidence.
+        </p>
+      </div>
+      <div class="hero-side reveal">
+        <p class="label" style="margin-bottom:0.75rem;">Designed for</p>
+        <p class="hero-audience">Restaurants · Cafes · Hotels · Cloud kitchens</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="concept-banner reveal">
+        <p><strong>Concept notice:</strong> {conceptNote} This page shows an illustrative interface, not a working customer product.</p>
+      </div>
+
+      <div class="split">
+        <div class="reveal">
+          <p class="label" style="margin-bottom:1rem;">The problem</p>
+          <h2 class="display display-md" style="margin-bottom:1.25rem;">A menu should answer questions, not create them.</h2>
+          <p class="body-muted" style="line-height:1.85; max-width:32rem;">
+            Paper menus are hard to keep current and awkward on a phone. Guests with dietary
+            preferences end up guessing or asking staff the same questions. For busy teams,
+            small changes — a sold-out dish, a new price — become a hassle.
+          </p>
+        </div>
+        <div class="reveal">
+          <p class="label" style="margin-bottom:1rem;">The idea</p>
+          <h2 class="display display-md" style="margin-bottom:1.25rem;">A menu that’s easy for everyone.</h2>
+          <p class="body-muted" style="line-height:1.85; max-width:32rem;">
+            MenuAI is a mobile-first menu guests open with a QR code. It shows clear dish
+            information, supports language choice, and makes ordering simple. Behind it, a small
+            dashboard lets staff keep the menu accurate without reprinting anything.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOCKUP -->
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">The concept, visualised</p>
+          <h2 class="display display-lg reveal">A feel for the product.</h2>
+        </div>
+        <p class="lead reveal">An illustrative interface mockup — showing the guest menu and the staff view side by side. Sample data only.</p>
+      </div>
+
+      <div class="mockup-wrap reveal" aria-label="Illustrative mockup of the MenuAI concept showing a mobile guest menu and a staff dashboard">
+        <div class="mockup-phone">
+          <div class="phone-frame">
+            <div class="phone-bar">
+              <span class="phone-dot"></span><span class="phone-dot"></span><span class="phone-dot"></span>
+              <span class="phone-bar-title">Guest menu</span>
+            </div>
+            <div class="phone-screen">
+              <div class="m-top">
+                <p class="m-rest">The Garden Table</p>
+                <p class="m-sub">Table 4 · Lunch menu</p>
+              </div>
+              <div class="m-chips">
+                <span class="m-chip is-on">All</span>
+                <span class="m-chip">Vegetarian</span>
+                <span class="m-chip">No nuts</span>
+                <span class="m-chip">Mild</span>
+              </div>
+              <div class="m-card">
+                <div class="m-card-text">
+                  <p class="m-card-name">Lemon herb paneer</p>
+                  <p class="m-card-desc">Grilled paneer, roasted peppers, house yoghurt.</p>
+                  <p class="m-card-meta"><span class="m-veg">● Veg</span> <span>₹320</span></p>
+                </div>
+                <div class="m-card-img" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="#ecebe6"/><circle cx="32" cy="34" r="16" fill="#dfe5d8"/><circle cx="32" cy="32" r="10" fill="#c9d6bf"/><path d="M24 46h16" stroke="#b7c4ab" stroke-width="1.5"/></svg>
+                </div>
+              </div>
+              <div class="m-card">
+                <div class="m-card-text">
+                  <p class="m-card-name">Tomato basil soup</p>
+                  <p class="m-card-desc">Slow-cooked tomatoes, fresh basil, served warm.</p>
+                  <p class="m-card-meta"><span class="m-veg">● Veg</span> <span>₹180</span></p>
+                </div>
+                <div class="m-card-img" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="#ecebe6"/><ellipse cx="32" cy="38" rx="18" ry="8" fill="#e5d6d2"/><ellipse cx="32" cy="34" rx="16" ry="7" fill="#d9c2bc"/></svg>
+                </div>
+              </div>
+              <div class="m-card m-card--muted">
+                <div class="m-card-text">
+                  <p class="m-card-name">Grilled fish <span class="m-badge">Sold out</span></p>
+                  <p class="m-card-desc">Citrus glaze, seasonal greens.</p>
+                  <p class="m-card-meta"><span>₹480</span></p>
+                </div>
+                <div class="m-card-img" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" fill="#ecebe6"/><path d="M18 36c8-8 20-8 28 0-8 8-20 8-28 0Z" fill="#d8dedd"/></svg>
+                </div>
+              </div>
+              <div class="m-bottom">
+                <span class="m-bottom-text">2 items</span>
+                <span class="m-bottom-btn">View order</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mockup-dash">
+          <div class="dash-frame">
+            <div class="dash-bar">
+              <span class="phone-dot"></span><span class="phone-dot"></span><span class="phone-dot"></span>
+              <span class="phone-bar-title">Staff dashboard</span>
+            </div>
+            <div class="dash-body">
+              <div class="dash-head">
+                <div>
+                  <p class="dash-title">Today’s menu</p>
+                  <p class="dash-sub">The Garden Table · 24 items</p>
+                </div>
+                <span class="dash-pill">Open</span>
+              </div>
+              <div class="dash-stats">
+                <div class="dash-stat"><p class="dash-stat-n">24</p><p class="dash-stat-l">Items live</p></div>
+                <div class="dash-stat"><p class="dash-stat-n">3</p><p class="dash-stat-l">Sold out</p></div>
+                <div class="dash-stat"><p class="dash-stat-n">2</p><p class="dash-stat-l">Languages</p></div>
+              </div>
+              <div class="dash-table">
+                <div class="dash-row dash-row--head"><span>Item</span><span>Status</span><span>Price</span></div>
+                <div class="dash-row"><span>Lemon herb paneer</span><span class="s s--live">Live</span><span>₹320</span></div>
+                <div class="dash-row"><span>Tomato basil soup</span><span class="s s--live">Live</span><span>₹180</span></div>
+                <div class="dash-row"><span>Grilled fish</span><span class="s s--out">Sold out</span><span>₹480</span></div>
+                <div class="dash-row"><span>Mango kulfi</span><span class="s s--live">Live</span><span>₹160</span></div>
+              </div>
+              <p class="dash-footnote">Illustrative data — not a live system.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">What it would include</p>
+          <h2 class="display display-lg reveal">Simple, practical features.</h2>
+        </div>
+        <p class="lead reveal">The goal isn’t a flashy app — it’s a menu that works well for guests and is easy for staff to run.</p>
+      </div>
+      <div class="features-grid">
+        {features.map((f) => (
+          <div class="feature reveal">
+            <h3 class="feature-name">{f.name}</h3>
+            <p class="feature-desc">{f.desc}</p>
+          </div>
+        ))}
+      </div>
+      <p class="safety-note reveal">
+        <strong>Note on dietary information:</strong> any allergen or dietary markers shown in a real version would come from the restaurant’s own ingredient data and should always be confirmed with staff. A digital menu can assist — it should not replace that confirmation.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container cta-row reveal">
+      <div>
+        <p class="eyebrow">Interested in something like this?</p>
+        <h2 class="display display-md" style="margin-bottom:0.75rem;">We can build a version for your business.</h2>
+        <p class="lead">Tell us about your restaurant, cafe, or hospitality idea — we’ll help you shape it.</p>
+      </div>
+      <div><a class="btn btn-primary btn-arrow" href="/contact">Discuss a similar product</a></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: clamp(3.5rem, 6vw, 6rem) 0 clamp(3rem, 5vw, 4rem); border-bottom: 1px solid var(--line); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,0.7fr); gap: 2rem; align-items: end; }
+  .crumb { color: var(--ink-muted); text-decoration: none; }
+  .crumb:hover { color: var(--ink); }
+  .meta-note { font-size: 0.84rem; color: var(--ink-soft); }
+  .hero-audience { font-size: 1rem; color: var(--ink-muted); line-height: 1.8; }
+  .concept-banner { padding: 1rem 1.25rem; background: #F1EFF6; border: 1px solid var(--line); margin-bottom: 2.5rem; max-width: 56rem; }
+  .concept-banner p { margin: 0; font-size: 0.9rem; color: var(--ink-muted); line-height: 1.75; }
+  .concept-banner strong { color: var(--ink); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; }
+  /* mockup */
+  .mockup-wrap { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .phone-frame, .dash-frame { background: #fff; border: 1px solid #d6d8d3; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 24px rgba(28,31,29,0.04); }
+  .phone-bar, .dash-bar { display: flex; align-items: center; gap: 6px; padding: 0.8rem 1rem; border-bottom: 1px solid #e6e6e1; background: #fbfaf7; }
+  .phone-dot { width: 7px; height: 7px; border-radius: 50%; background: #D5D1DD; }
+  .phone-bar-title { margin-left: auto; font-size: 0.72rem; color: var(--ink-soft); letter-spacing: 0.04em; }
+  .phone-screen { padding: 1.25rem; background: #fcfcfa; }
+  .m-rest { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); margin-bottom: 0.15rem; }
+  .m-sub { font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 1rem; }
+  .m-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .m-chip { font-size: 0.68rem; padding: 0.35rem 0.65rem; border: 1px solid #dddeda; border-radius: 20px; color: var(--ink-muted); background: #fff; }
+  .m-chip.is-on { background: #6D5E8E; color: #fff; border-color: #6D5E8E; }
+  .m-card { display: flex; gap: 0.9rem; justify-content: space-between; padding: 0.9rem 0; border-bottom: 1px solid #ececea; align-items: flex-start; }
+  .m-card-name { font-size: 0.9rem; font-weight: 500; color: var(--ink); margin-bottom: 0.2rem; }
+  .m-card-desc { font-size: 0.74rem; color: var(--ink-soft); line-height: 1.6; margin-bottom: 0.45rem; }
+  .m-card-meta { font-size: 0.74rem; color: var(--ink-muted); display: flex; gap: 0.75rem; }
+  .m-veg { color: #3d7a52; }
+  .m-card-img { width: 64px; height: 64px; flex-shrink: 0; border-radius: 6px; overflow: hidden; border: 1px solid #ececea; }
+  .m-card--muted { opacity: 0.6; }
+  .m-badge { font-size: 0.62rem; font-weight: 600; color: #8a5a4a; background: #f7efec; padding: 0.15rem 0.4rem; border-radius: 3px; margin-left: 0.35rem; vertical-align: middle; }
+  .m-bottom { margin-top: 1rem; display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 0 0; }
+  .m-bottom-text { font-size: 0.8rem; color: var(--ink-muted); }
+  .m-bottom-btn { font-size: 0.78rem; font-weight: 500; background: #1F1D24; color: #fff; padding: 0.65rem 1rem; border-radius: 3px; }
+  /* dashboard */
+  .dash-body { padding: 1.5rem; }
+  .dash-head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .dash-title { font-size: 1.1rem; font-weight: 600; color: var(--ink); margin-bottom: 0.2rem; }
+  .dash-sub { font-size: 0.8rem; color: var(--ink-soft); }
+  .dash-pill { font-size: 0.72rem; font-weight: 600; color: #5C4F7A; background: #EEEBF4; padding: 0.35rem 0.7rem; border-radius: 20px; }
+  .dash-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+  .dash-stat { padding: 1rem; background: #f8f8f5; border: 1px solid #ececea; }
+  .dash-stat-n { font-family: var(--serif); font-size: 1.8rem; color: var(--ink); line-height: 1; margin-bottom: 0.35rem; }
+  .dash-stat-l { font-size: 0.74rem; color: var(--ink-soft); }
+  .dash-table { border-top: 1px solid #e6e6e1; }
+  .dash-row { display: grid; grid-template-columns: minmax(0,1fr) 100px 70px; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid #ececea; font-size: 0.82rem; color: var(--ink-muted); align-items: center; }
+  .dash-row--head { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+  .s { font-size: 0.72rem; font-weight: 500; }
+  .s--live { color: #5C4F7A; }
+  .s--out { color: #9a5a4a; }
+  .dash-footnote { margin-top: 1rem; font-size: 0.72rem; color: #9aa09b; }
+  /* features */
+  .features-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0 2.5rem; }
+  .feature { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+  .feature-name { font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 0.45rem; }
+  .feature-desc { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.75; }
+  .safety-note { margin-top: 2rem; font-size: 0.84rem; color: var(--ink-soft); line-height: 1.75; max-width: 52rem; padding: 1rem 0 0; border-top: 1px dashed #d8dad5; }
+  .safety-note strong { color: var(--ink-muted); font-weight: 600; }
+  .cta-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
+  @media (max-width: 1000px) { .mockup-wrap { grid-template-columns: 1fr; } .mockup-phone { max-width: 380px; } }
+  @media (max-width: 860px) { .hero-grid, .split { grid-template-columns: 1fr; gap: 1.5rem; } .features-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .features-grid { grid-template-columns: 1fr; } .dash-stats { grid-template-columns: 1fr; } .dash-row { grid-template-columns: 1fr 80px 60px; font-size: 0.76rem; } }
+</style>

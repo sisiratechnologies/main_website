@@ -1,0 +1,156 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+<BaseLayout
+  title="About"
+  description="Sisra Technologies is a Hyderabad-based technology company focused on practical software, digital products, and talent solutions."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow reveal">About</p>
+      <h1 class="display display-xl reveal" style="max-width: 12ch;">Built to be useful.</h1>
+      <p class="lead lead--wide reveal" style="margin-top: 1.75rem;">
+        Sisra Technologies is a young company based in Hyderabad, India. We build
+        software and digital products, and we help businesses find the right people.
+        We care about work that is clear, well-made, and genuinely helpful.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-grid">
+      <div class="about-col reveal">
+        <p class="label" style="margin-bottom: 1rem;">Why we exist</p>
+        <h2 class="display display-md" style="margin-bottom: 1.25rem;">Good work, honestly done.</h2>
+        <div class="prose">
+          <p>
+            Too many projects get buried under jargon, bloated scopes, and promises that don’t survive contact with reality.
+            We started Sisra to work differently — to listen carefully, build what matters, and be straight with the people we work with.
+          </p>
+          <p>
+            Being a young company means we don’t carry old habits. It also means we have something to prove on every project.
+            We take that seriously.
+          </p>
+        </div>
+      </div>
+      <div class="about-col reveal">
+        <p class="label" style="margin-bottom: 1rem;">What guides us</p>
+        <ul class="values-list">
+          <li class="value-item">
+            <h3 class="value-name">Clarity</h3>
+            <p class="value-text">Plain language, clear scope, no surprises. You should always know what’s happening and why.</p>
+          </li>
+          <li class="value-item">
+            <h3 class="value-name">Craft</h3>
+            <p class="value-text">The details matter — in code, in design, and in the way a product feels to the person using it.</p>
+          </li>
+          <li class="value-item">
+            <h3 class="value-name">Usefulness</h3>
+            <p class="value-text">We measure our work by whether it actually helps someone do their job or run their business better.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">The company</p>
+          <h2 class="display display-lg reveal">The facts, plainly.</h2>
+        </div>
+        <p class="lead reveal">We believe trust starts with being specific and honest — including about who we are.</p>
+      </div>
+      <div class="facts-table reveal">
+        <div class="fact-row">
+          <p class="fact-k">Legal name</p>
+          <p class="fact-v">{site.legalName}</p>
+        </div>
+        <div class="fact-row">
+          <p class="fact-k">Incorporated</p>
+          <p class="fact-v">{site.registered.incorporated}</p>
+        </div>
+        <div class="fact-row">
+          <p class="fact-k">Registered with</p>
+          <p class="fact-v">{site.registered.roc}, {site.registered.jurisdiction}</p>
+        </div>
+        <div class="fact-row">
+          <p class="fact-k">CIN</p>
+          <p class="fact-v"><span class="mono">{site.registered.cin}</span></p>
+        </div>
+        <div class="fact-row">
+          <p class="fact-k">Based in</p>
+          <p class="fact-v">{site.location}</p>
+        </div>
+      </div>
+      <p class="facts-note reveal">Corporate details are based on public company records. For official verification, refer to the Ministry of Corporate Affairs (MCA) registry.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-cta reveal">
+      <h2 class="display display-md" style="margin-bottom: 1rem;">Want to work together?</h2>
+      <p class="lead" style="margin-bottom: 1.75rem;">We’re happy to talk through a project, a role, or an idea.</p>
+      <a class="btn btn-primary btn-arrow" href="/contact">Get in touch</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding: clamp(3.5rem, 6vw, 6rem) 0 clamp(3rem, 5vw, 4.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem 5rem;
+    align-items: start;
+  }
+  .values-list { display: flex; flex-direction: column; }
+  .value-item {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .value-item:first-child { padding-top: 0; }
+  .value-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+  }
+  .value-text { font-size: 0.94rem; color: var(--ink-muted); line-height: 1.75; }
+
+  .facts-table { border-top: 1px solid var(--line); max-width: 52rem; }
+  .fact-row {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .fact-k {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .fact-v { font-size: 1rem; color: var(--ink); line-height: 1.7; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.92em; }
+  .facts-note {
+    margin-top: 1.25rem;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    max-width: 40rem;
+    line-height: 1.7;
+  }
+  .about-cta { max-width: 42rem; }
+  @media (max-width: 800px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .fact-row { grid-template-columns: 1fr; gap: 0.25rem; }
+  }
+</style>

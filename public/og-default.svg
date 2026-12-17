@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <style>
+      .serif { font-family: Georgia, 'Times New Roman', serif; }
+      .sans { font-family: Arial, Helvetica, sans-serif; }
+    </style>
+  </defs>
+  <rect width="1200" height="630" fill="#F1EFF6"/>
+  <rect x="72" y="72" width="1056" height="486" fill="none" stroke="#D8D8D2" stroke-width="1"/>
+  <circle cx="960" cy="300" r="170" fill="none" stroke="#6D5E8E" stroke-width="1" opacity="0.35"/>
+  <circle cx="960" cy="300" r="110" fill="none" stroke="#1C1F1D" stroke-width="1" opacity="0.15"/>
+  <circle cx="960" cy="300" r="6" fill="#6D5E8E"/>
+  <text x="110" y="150" class="sans" font-size="18" fill="#6D5E8E" letter-spacing="6">SISRA TECHNOLOGIES</text>
+  <text x="110" y="290" class="serif" font-size="86" fill="#1C1F1D">Technology that fits</text>
+  <text x="110" y="385" class="serif" font-size="86" fill="#6E6878" font-style="italic">the way you work.</text>
+  <text x="110" y="470" class="sans" font-size="24" fill="#5E5968">Software, digital products &amp; talent solutions — Hyderabad, India</text>
+  <line x1="110" y1="520" x2="210" y2="520" stroke="#6D5E8E" stroke-width="2"/>
+</svg>

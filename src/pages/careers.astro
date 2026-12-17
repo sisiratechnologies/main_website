@@ -1,0 +1,129 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+<BaseLayout
+  title="Careers"
+  description="Careers at Sisra Technologies. Join a small, thoughtful team building software and talent solutions in Hyderabad."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow reveal">Careers</p>
+      <h1 class="display display-xl reveal" style="max-width: 12ch;">Grow with us.</h1>
+      <p class="lead lead--wide reveal" style="margin-top: 1.75rem;">
+        We’re a small, young team in Hyderabad. We value clear thinking, honest work,
+        and people who care about getting the details right.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container careers-grid">
+      <div class="reveal">
+        <p class="label" style="margin-bottom: 1rem;">What it’s like here</p>
+        <h2 class="display display-md" style="margin-bottom: 1.25rem;">Small team, real responsibility.</h2>
+        <div class="prose">
+          <p>
+            At a small company, your work is visible. You won’t be a small cog in a big machine —
+            you’ll help shape how things are built and how we work with clients.
+          </p>
+          <p>
+            We’re looking for people who are curious, dependable, and comfortable figuring things out.
+            If that sounds like you, we’d like to hear from you — even when there isn’t a listed opening.
+          </p>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="label" style="margin-bottom: 1rem;">What we value</p>
+        <ul class="values-list">
+          <li class="value-item">
+            <h3 class="value-name">Ownership</h3>
+            <p class="value-text">Take a problem, understand it, and see it through.</p>
+          </li>
+          <li class="value-item">
+            <h3 class="value-name">Care for craft</h3>
+            <p class="value-text">Whether it’s code, design, or a message to a candidate — do it well.</p>
+          </li>
+          <li class="value-item">
+            <h3 class="value-name">Honesty</h3>
+            <p class="value-text">Say what you know, say what you don’t, and follow through.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">Open roles</p>
+          <h2 class="display display-lg reveal">Current openings.</h2>
+        </div>
+        <p class="lead reveal">We post roles here when we’re actively hiring. No open roles right now? You can still introduce yourself below.</p>
+      </div>
+
+      <div class="openings reveal">
+        <div class="no-openings">
+          <p class="no-openings-title">No specific openings listed at the moment.</p>
+          <p class="no-openings-text">
+            We’re always interested in meeting thoughtful people — especially in software development,
+            design, and talent operations. If you’d like to be considered for future roles, send us a note.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container apply-grid">
+      <div class="reveal">
+        <p class="eyebrow">Introduce yourself</p>
+        <h2 class="display display-md" style="margin-bottom: 1rem;">Send a general application.</h2>
+        <p class="body-muted" style="line-height:1.85; max-width: 30rem; margin-bottom: 1.5rem;">
+          Tell us a bit about yourself, what you’re good at, and the kind of work you’re looking for.
+          We read every message.
+        </p>
+        <div class="apply-details">
+          <p class="label" style="margin-bottom: 0.75rem;">What to include</p>
+          <ul class="check-list">
+            <li>Your name and how to reach you</li>
+            <li>The role or kind of work you’re interested in</li>
+            <li>A short note about your experience</li>
+            <li>A link to your CV / portfolio (Google Drive, LinkedIn, etc.)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="apply-card">
+          <p class="apply-card-label">Apply by email</p>
+          <p class="apply-card-text">Send your introduction and CV link to our team. We’ll get back to you if there’s a good fit.</p>
+          <a class="btn btn-primary btn-arrow" href={`mailto:${site.email}?subject=${encodeURIComponent("General application — Sisra Technologies")}&body=${encodeURIComponent("Hi Sisra team,\n\nI'm interested in opportunities at Sisra Technologies.\n\nName:\nRole/area of interest:\nLocation:\nLink to CV/portfolio:\n\nA short note about me:\n")}`}>Send your application</a>
+          <p class="apply-card-note">This opens your email app with a pre-filled message to {site.email}.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: clamp(3.5rem, 6vw, 6rem) 0 clamp(3rem, 5vw, 4.5rem); border-bottom: 1px solid var(--line); }
+  .careers-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 3rem 5rem; align-items: start; }
+  .values-list { display: flex; flex-direction: column; }
+  .value-item { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+  .value-item:first-child { padding-top: 0; }
+  .value-name { font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: 0.35rem; }
+  .value-text { font-size: 0.94rem; color: var(--ink-muted); line-height: 1.75; }
+  .no-openings { padding: 2rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); max-width: 48rem; }
+  .no-openings-title { font-size: 1.1rem; font-weight: 500; color: var(--ink); margin-bottom: 0.75rem; }
+  .no-openings-text { font-size: 0.96rem; color: var(--ink-muted); line-height: 1.8; }
+  .apply-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,0.9fr); gap: 3rem 5rem; align-items: start; }
+  .check-list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .check-list li { font-size: 0.92rem; color: var(--ink-muted); line-height: 1.7; padding-left: 1.1rem; position: relative; }
+  .check-list li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 0.4rem; height: 1px; background: var(--accent); }
+  .apply-card { background: #F1EFF6; border: 1px solid var(--line); padding: 2rem; }
+  .apply-card-label { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 1rem; }
+  .apply-card-text { font-size: 0.96rem; color: var(--ink-muted); line-height: 1.75; margin-bottom: 1.5rem; }
+  .apply-card-note { margin-top: 1.25rem; font-size: 0.78rem; color: var(--ink-soft); line-height: 1.7; }
+  @media (max-width: 860px) { .careers-grid, .apply-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+</style>

@@ -1,0 +1,160 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { products, conceptNote } from "../../data/site";
+---
+<BaseLayout
+  title="Products"
+  description="Product concepts by Sisra Technologies — illustrative demonstrations of the kind of software we can design and build."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow reveal">Products &amp; concepts</p>
+      <h1 class="display display-xl reveal" style="max-width: 13ch;">Problems worth solving.</h1>
+      <p class="lead lead--wide reveal" style="margin-top: 1.75rem;">
+        We don’t just talk about ideas — we shape them. These concept demonstrations show the kind of
+        products we like to think about and the care we bring to building them.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="concept-banner reveal">
+        <span class="concept-banner-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </span>
+        <p class="concept-banner-text"><strong>A note on honesty:</strong> {conceptNote}</p>
+      </div>
+
+      <div class="products-list">
+        {products.map((p, i) => (
+          <article class="p-row reveal">
+            <div class="p-row-visual" aria-hidden="true">
+              <div class="p-visual-inner">
+                <span class="p-visual-num">0{i + 1}</span>
+                <span class="p-visual-name">{p.name}</span>
+                <div class="p-visual-lines">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+            <div class="p-row-body">
+              <div class="p-row-meta">
+                <span class="tag">{p.label}</span>
+                <span class="p-audience">{p.audience.join(" · ")}</span>
+              </div>
+              <h2 class="display display-md p-name">{p.name}</h2>
+              <p class="p-tagline">{p.tagline}</p>
+              <p class="p-summary">{p.summary}</p>
+              <div class="p-features">
+                {p.features.slice(0, 4).map((f) => <span class="p-feature">{f}</span>)}
+              </div>
+              <a class="btn btn-ghost btn-arrow" style="padding-left:0; margin-top:1.5rem;" href={`/products/${p.slug}`}>View the concept</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container build-cta reveal">
+      <div>
+        <p class="eyebrow">Have something similar in mind?</p>
+        <h2 class="display display-lg" style="max-width: 14ch;">We can build it with you.</h2>
+      </div>
+      <div class="build-cta-right">
+        <p class="lead">If one of these concepts is close to a problem you’re facing, we’d love to hear about it. We’ll help you shape it into something real.</p>
+        <a class="btn btn-primary btn-arrow" href="/contact" style="margin-top:1.75rem;">Discuss your idea</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding: clamp(3.5rem, 6vw, 6rem) 0 clamp(3rem, 5vw, 4.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .concept-banner {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.1rem 1.25rem;
+    background: #F1EFF6;
+    border: 1px solid var(--line);
+    margin-bottom: 3rem;
+    max-width: 56rem;
+  }
+  .concept-banner-icon { color: var(--accent); flex-shrink: 0; margin-top: 0.15rem; }
+  .concept-banner-text { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.75; margin: 0; }
+  .concept-banner-text strong { color: var(--ink); font-weight: 600; }
+  .products-list { display: flex; flex-direction: column; gap: 0; }
+  .p-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 2.5rem 4rem;
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .p-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .p-row:first-of-type { padding-top: 0; }
+  .p-row-visual {
+    background: #eeede8;
+    border: 1px solid var(--line);
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: stretch;
+  }
+  .p-visual-inner {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  .p-visual-num { font-size: 0.8rem; color: var(--ink-soft); margin-bottom: auto; }
+  .p-visual-name {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    color: #2a3a34;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .p-visual-lines { display: flex; flex-direction: column; gap: 0.6rem; max-width: 14rem; }
+  .p-visual-lines span { height: 1px; background: #bfc8c3; display: block; }
+  .p-visual-lines span:nth-child(2) { width: 70%; }
+  .p-visual-lines span:nth-child(3) { width: 45%; background: var(--accent); opacity: 0.6; }
+  .p-row-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .p-audience { font-size: 0.82rem; color: var(--ink-soft); }
+  .p-name { margin-bottom: 0.6rem; }
+  .p-tagline { font-size: 1.08rem; color: var(--ink); line-height: 1.6; margin-bottom: 1rem; max-width: 28rem; }
+  .p-summary { font-size: 0.96rem; color: var(--ink-muted); line-height: 1.8; max-width: 36rem; margin-bottom: 1.25rem; }
+  .p-features { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  .p-feature {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    position: relative;
+    padding-left: 0.9rem;
+  }
+  .p-feature::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0.65em;
+    width: 0.35rem; height: 1px;
+    background: var(--accent);
+  }
+  .build-cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem 4rem;
+    align-items: end;
+  }
+  .build-cta-right { max-width: 32rem; justify-self: end; }
+  @media (max-width: 960px) {
+    .p-row { grid-template-columns: 1fr; gap: 1.75rem; }
+    .p-row-visual { max-width: 32rem; }
+    .build-cta { grid-template-columns: 1fr; }
+    .build-cta-right { justify-self: start; max-width: none; }
+  }
+</style>
