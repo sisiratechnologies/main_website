@@ -107,6 +107,13 @@ import { site, services, products } from "../data/site";
               <a class="btn btn-primary btn-arrow hero-magnetic" href="/contact" data-magnetic>Start a conversation</a>
               <a class="btn btn-ghost btn-arrow hero-magnetic" href="/services" data-magnetic>See what we do</a>
             </div>
+            <div class="hero-journey reveal" aria-label="Process: Plan, Build, Ship">
+              <span class="hero-journey-step"><span class="hero-journey-dot" aria-hidden="true"></span>Plan</span>
+              <span class="hero-journey-line" aria-hidden="true"></span>
+              <span class="hero-journey-step"><span class="hero-journey-dot" aria-hidden="true"></span>Build</span>
+              <span class="hero-journey-line" aria-hidden="true"></span>
+              <span class="hero-journey-step is-accent"><span class="hero-journey-dot" aria-hidden="true"></span>Ship</span>
+            </div>
           </div>
           <div class="hero-right-spacer" aria-hidden="true"></div>
         </div>
@@ -749,6 +756,35 @@ import { site, services, products } from "../data/site";
     transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     will-change: transform;
   }
+  .hero-journey {
+    display: none;
+    margin-top: 2rem;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6f6a79;
+  }
+  .hero-journey-step { display: inline-flex; align-items: center; gap: 0.55rem; }
+  .hero-journey-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1px solid #8a809d;
+    background: #f6f4f8;
+    flex-shrink: 0;
+  }
+  .hero-journey-step.is-accent { color: #5e4f7e; }
+  .hero-journey-step.is-accent .hero-journey-dot { background: #6D5E8E; border-color: #6D5E8E; }
+  .hero-journey-line {
+    width: 2rem;
+    height: 1px;
+    background: #c9c3d4;
+    flex-shrink: 0;
+  }
   .hero-canvas-note {
     position: absolute;
     right: clamp(1rem, 2.5vw, 1.75rem);
@@ -814,17 +850,21 @@ import { site, services, products } from "../data/site";
       padding: 2rem 1.25rem 3.5rem;
     }
     .hero-copy { max-width: 640px; }
-    .hero-right-spacer { min-height: 180px; }
+    .hero-right-spacer { min-height: 120px; }
     .hero-canvas::before {
       background: linear-gradient(180deg, rgba(246,244,248,0.78) 0%, rgba(246,244,248,0.62) 38%, rgba(246,244,248,0.18) 68%, rgba(246,244,248,0.05) 100%);
     }
+    .hero-journey { display: inline-flex; }
+    .journey-blocks { display: none; }
   }
   @media (max-width: 640px) {
     .hero-canvas { min-height: 620px; }
     .hero-canvas-inner { min-height: 620px; padding: 1.5rem 1rem 3rem; }
     .hero-lead { margin-bottom: 1.75rem; max-width: none; }
-    .hero-right-spacer { min-height: 140px; }
+    .hero-right-spacer { min-height: 80px; }
     .hero-canvas-note { font-size: 0.62rem; right: 0.75rem; }
+    .hero-journey { gap: 0.5rem 0.6rem; margin-top: 1.5rem; }
+    .hero-journey-line { width: 1rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -936,14 +976,16 @@ import { site, services, products } from "../data/site";
     flex-direction: column;
     align-items: flex-start;
     min-height: 100%;
+    min-width: 0;
   }
   .product-card-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.6rem 1rem;
     width: 100%;
     margin-bottom: 2rem;
+    flex-wrap: wrap;
   }
   .product-card-audience { font-size: 0.8rem; color: var(--ink-soft); }
   .product-card-name {
@@ -982,6 +1024,9 @@ import { site, services, products } from "../data/site";
   .product-note-text strong { color: var(--ink); font-weight: 500; }
   @media (max-width: 1000px) {
     .products-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .product-card { padding: 1.25rem; }
   }
 
   /* PROCESS */

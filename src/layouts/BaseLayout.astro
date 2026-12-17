@@ -82,17 +82,20 @@ const ogImage = new URL(image, site.url).toString();
 <style>
   .skip-link {
     position: absolute;
-    left: -9999px;
-    top: auto;
+    left: 0;
+    top: 0;
+    transform: translateY(-200%);
     width: 1px;
     height: 1px;
     overflow: hidden;
     z-index: 10000;
+    white-space: nowrap;
   }
   .skip-link:focus {
     position: fixed;
     left: 1rem;
     top: 1rem;
+    transform: none;
     width: auto;
     height: auto;
     padding: 0.75rem 1rem;

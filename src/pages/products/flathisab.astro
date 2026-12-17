@@ -191,7 +191,7 @@ const features = [
   .concept-banner strong { color: var(--ink); }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; }
   /* mockup */
-  .mock-frame { background: #fff; border: 1px solid #d6d8d3; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 28px rgba(28,31,29,0.04); }
+  .mock-frame { background: #fff; border: 1px solid #d6d8d3; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 28px rgba(28,31,29,0.04); min-width: 0; }
   .mock-bar { display:flex; align-items:center; gap: 10px; padding: 0.85rem 1.25rem; border-bottom: 1px solid #e6e6e1; background: #fbfaf7; flex-wrap: wrap; }
   .mock-dots { display:flex; gap:6px; }
   .mock-dots span { width:7px; height:7px; border-radius:50%; background:#D5D1DD; }
@@ -209,9 +209,10 @@ const features = [
   .mstat-value--warn { color: #8a5a3a; }
   .mstat-note { font-size: 0.74rem; color: var(--ink-soft); line-height: 1.5; }
   .mock-panels { display:grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-  .mock-panel { border: 1px solid #ececea; padding: 1.1rem; background: #fdfdfb; }
+  .mock-panel { border: 1px solid #ececea; padding: 1.1rem; background: #fdfdfb; min-width: 0; }
   .panel-title { font-size: 0.84rem; font-weight: 600; color: var(--ink); margin-bottom: 0.8rem; }
-  .p-row { display:grid; grid-template-columns: minmax(0,1fr) 80px 70px; gap: 0.75rem; padding: 0.7rem 0; border-bottom: 1px solid #ececea; font-size: 0.8rem; color: var(--ink-muted); align-items: center; }
+  .panel-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .p-row { display:grid; grid-template-columns: minmax(0,1fr) 80px 70px; gap: 0.75rem; padding: 0.7rem 0; border-bottom: 1px solid #ececea; font-size: 0.8rem; color: var(--ink-muted); align-items: center; min-width: 260px; }
   .p-row:last-child { border-bottom: none; }
   .p-row--head { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
   .p-row--exp { grid-template-columns: minmax(0,1fr) 80px; }
@@ -230,4 +231,5 @@ const features = [
   @media (max-width: 1000px) { .mock-stats { grid-template-columns: repeat(2, minmax(0,1fr)); } .mock-panels { grid-template-columns: 1fr; } }
   @media (max-width: 860px) { .hero-grid, .split { grid-template-columns: 1fr; gap: 1.5rem; } .features-grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .features-grid { grid-template-columns: 1fr; } .mock-stats { grid-template-columns: 1fr 1fr; } .p-row { font-size: 0.74rem; } }
+  @media (max-width: 480px) { .mock-body { padding: 1rem; } .mock-bar { padding: 0.75rem 1rem; } .mstat { padding: 0.85rem; } .mock-panel { padding: 0.85rem; } .p-row { min-width: 240px; gap: 0.6rem; } .mstat-value { font-size: 1.45rem; } }
 </style>
